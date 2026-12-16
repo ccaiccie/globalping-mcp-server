@@ -49,6 +49,15 @@ app.get("/", async (_c) => {
 	return Response.redirect(GLOBALPING_REPOSITORY_URL);
 });
 
+app.get("/.well-known/security.txt", (c) => {
+	const expires = new Date(Date.now() + 180 * 24 * 60 * 60 * 1000);
+	return c.text(`Contact: mailto:d@globalping.io\nExpires: ${expires.toISOString()}\n`, 200, {
+		"Cache-Control": "public, max-age=3600",
+	});
+});
+
+app.get("/security.txt", (c) => c.redirect("/.well-known/security.txt", 301));
+
 app.get("/.well-known/openai-apps-challenge", (c) => {
 	const token = c.env.OPENAI_APPS_CHALLENGE;
 	if (!token) {
